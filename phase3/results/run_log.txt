@@ -1,0 +1,107 @@
+
+== 5x5_pillars: 21 cells, 420 states, solved in 2s (41 sweeps), V*(start) = 0.603
+
+== 6x6_walls: 30 cells, 870 states, solved in 3s (46 sweeps), V*(start) = 0.461
+
+== 7x7_ring: 36 cells, 1260 states, solved in 5s (53 sweeps), V*(start) = 0.305
+
+Map
+                   5x5_pillars     6x6_walls      7x7_ring
+  states                   420           870          1260
+  V*(start)              0.603         0.461         0.305
+  mixed states             16%           16%           12%
+
+Evader exploitability from start (share of worst possible; 0% = equilibrium)
+                   5x5_pillars     6x6_walls      7x7_ring
+  minimax                   0%            0%            0%
+  jev                      49%           54%           55%
+  llm                      38%           53%           33%
+  jev-argmax               53%           58%           57%
+  llm-argmax               43%           58%           36%
+  greedy                   30%           36%           33%
+  random                   51%           57%           57%
+
+Pursuer exploitability from start (share of worst possible) -- saturates at ~100%
+                   5x5_pillars     6x6_walls      7x7_ring
+  minimax                   0%            0%            0%
+  jev                     100%          100%          100%
+  llm                     100%          100%          100%
+  jev-argmax              100%          100%          100%
+  llm-argmax              100%          100%          100%
+  greedy                  100%          100%          100%
+  random                   99%          100%          100%
+
+Pursuer: capture rate vs the minimax evader (30 steps)
+                   5x5_pillars     6x6_walls      7x7_ring
+  minimax                  98%           93%           76%
+  jev                      18%            1%            0%
+  llm                      96%           78%           37%
+  jev-argmax               21%            0%            0%
+  llm-argmax               98%           93%           75%
+  greedy                   98%           94%           75%
+  random                    6%            0%            0%
+
+Evader: mean steps survived vs the minimax pursuer (30-step cap)
+                   5x5_pillars     6x6_walls      7x7_ring
+  minimax                 11.7          16.8          23.7
+  jev                      6.9           8.2           9.5
+  llm                     10.7          11.6          17.6
+  jev-argmax               8.3           7.8          11.1
+  llm-argmax              11.1          11.5          20.5
+  greedy                  10.3          12.0          18.2
+  random                   6.2           7.2           8.7
+
+Pursuer one-step loss, mean over states (0 = equilibrium)
+                   5x5_pillars     6x6_walls      7x7_ring
+  jev                    0.030         0.036         0.041
+  llm                    0.014         0.015         0.012
+  jev-argmax             0.027         0.032         0.032
+  llm-argmax             0.012         0.013         0.007
+  greedy                 0.013         0.013         0.006
+  random                 0.042         0.051         0.057
+
+Evader one-step loss, mean over states (0 = equilibrium)
+                   5x5_pillars     6x6_walls      7x7_ring
+  jev                    0.041         0.054         0.062
+  llm                    0.011         0.022         0.023
+  jev-argmax             0.044         0.064         0.060
+  llm-argmax             0.010         0.021         0.015
+  greedy                 0.008         0.017         0.012
+  random                 0.050         0.058         0.069
+
+Pursuer one-step loss in states whose equilibrium is pure vs mixed
+                   5x5_pillars     6x6_walls      7x7_ring
+  jev pure-eq            0.025         0.033         0.040
+  jev mixed-eq           0.052         0.056         0.050
+  llm pure-eq            0.008         0.010         0.008
+  llm mixed-eq           0.049         0.046         0.037
+
+Evader one-step loss in states whose equilibrium is pure vs mixed
+                   5x5_pillars     6x6_walls      7x7_ring
+  jev pure-eq            0.039         0.053         0.063
+  jev mixed-eq           0.054         0.059         0.055
+  llm pure-eq            0.008         0.020         0.020
+  llm mixed-eq           0.026         0.035         0.051
+
+Pursuer top-move probability (minimax: 1.00 in pure-eq states)
+                   5x5_pillars     6x6_walls      7x7_ring
+  minimax mixed           0.67          0.72          0.67
+  jev pure-eq             0.58          0.54          0.54
+  jev mixed-eq            0.53          0.50          0.50
+  llm pure-eq             0.86          0.85          0.86
+  llm mixed-eq            0.81          0.78          0.78
+
+Evader top-move probability (minimax: 1.00 in pure-eq states)
+                   5x5_pillars     6x6_walls      7x7_ring
+  minimax mixed           0.64          0.72          0.74
+  jev pure-eq             0.46          0.44          0.46
+  jev mixed-eq            0.46          0.46          0.46
+  llm pure-eq             0.81          0.77          0.80
+  llm mixed-eq            0.75          0.77          0.76
+
+Calls: median latency (s) / mean output tokens
+                   5x5_pillars     6x6_walls      7x7_ring
+  jev                0.12 / 46     0.12 / 49     0.12 / 45
+  llm               5.55 / 822    5.01 / 875    5.74 / 947
+
+saved results/summary.json

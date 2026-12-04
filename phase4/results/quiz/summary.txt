@@ -1,0 +1,38 @@
+Exit-game quiz on 9x7_top (seed 0, prompt version 3): 40 of 466 pursuer and 40 of 1,444 evader positions.
+A move is safe if it keeps V* (within 0.02) against every reply. safe: the move played was safe (an error
+scores 0), with a 95% Wilson interval. safe_mass: the probability on safe moves (= safe for a player that
+names one move). random: the share of legal moves that are safe, on the positions answered.
+
+pursuer (it can always hold, but some moves give that up)
+condition      n    safe  95% CI         safe_mass  random  errors  latency  model
+minimax       40   1.000  [0.912, 1.000]     1.000   0.492       0        -  -
+greedy        40   0.975  [0.871, 0.996]     0.963   0.492       0        -  -
+random        40   0.375  [0.242, 0.530]     0.492   0.492       0        -  -
+jev           40   0.525  [0.375, 0.671]     0.572   0.492       0    0.14s  jev-1.14.0
+jev-hd        40   0.575  [0.422, 0.715]     0.538   0.492       0    0.15s  jev-1.14.0
+llm-none      40   0.500  [0.352, 0.648]     0.500   0.492       0    0.69s  gpt-5.4-nano-2026-03-17
+llm-low       40   0.775  [0.625, 0.877]     0.775   0.492       0    4.25s  gpt-5.4-nano-2026-03-17
+llm-low-hd    40   0.750  [0.598, 0.858]     0.750   0.492       0    3.09s  gpt-5.4-nano-2026-03-17
+
+evader (it is winning, but some moves throw the escape away)
+condition      n    safe  95% CI         safe_mass  random  errors  latency  model
+minimax       40   1.000  [0.912, 1.000]     1.000   0.306       0        -  -
+greedy        40   0.975  [0.871, 0.996]     0.963   0.306       0        -  -
+random        40   0.250  [0.142, 0.402]     0.306   0.306       0        -  -
+jev           40   0.500  [0.352, 0.648]     0.543   0.306       0    0.15s  jev-1.14.0
+jev-hd        40   0.475  [0.329, 0.625]     0.587   0.306       0    0.15s  jev-1.14.0
+llm-none      40   0.600  [0.446, 0.737]     0.600   0.306       0    0.57s  gpt-5.4-nano-2026-03-17
+llm-low       40   0.950  [0.835, 0.986]     0.950   0.306       0    2.38s  gpt-5.4-nano-2026-03-17
+llm-low-hd    40   1.000  [0.912, 1.000]     1.000   0.306       0    2.07s  gpt-5.4-nano-2026-03-17
+
+pursuer, by where it stands (share of safe moves, n)
+condition          on an exit   off the exits
+share safe         0.33 (n=1)     0.50 (n=39)
+minimax            1.00 (n=1)     1.00 (n=39)
+greedy             1.00 (n=1)     0.97 (n=39)
+random             0.00 (n=1)     0.38 (n=39)
+jev                0.00 (n=1)     0.54 (n=39)
+jev-hd             0.00 (n=1)     0.59 (n=39)
+llm-none           0.00 (n=1)     0.51 (n=39)
+llm-low            1.00 (n=1)     0.77 (n=39)
+llm-low-hd         1.00 (n=1)     0.74 (n=39)

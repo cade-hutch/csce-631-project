@@ -1,0 +1,76 @@
+replicate 1: 840 answers, 0 missing (llm-gpt-5.4-mini-low_5x5_pillars_v1.jsonl)
+querying llm-gpt-5.4-mini-low-r2: 838 calls (2 cached), concurrency 24
+  100/838 (25s)
+  200/838 (49s)
+  300/838 (74s)
+  400/838 (101s)
+  500/838 (126s)
+  600/838 (151s)
+  700/838 (177s)
+  800/838 (204s)
+  finished 838/838 in 215s, 0 failed
+replicate 2: 840 answers, 0 missing (llm-gpt-5.4-mini-low-r2_5x5_pillars_v1.jsonl)
+querying llm-gpt-5.4-mini-low-r3: 838 calls (2 cached), concurrency 24
+  100/838 (22s)
+  200/838 (44s)
+  300/838 (68s)
+  400/838 (93s)
+  500/838 (116s)
+  600/838 (141s)
+  700/838 (167s)
+  800/838 (190s)
+  finished 838/838 in 200s, 0 failed
+replicate 3: 840 answers, 0 missing (llm-gpt-5.4-mini-low-r3_5x5_pillars_v1.jsonl)
+
+== 5x5_pillars: 420 states, V*(start) = 0.603, states requiring mixing: pursuer 68, evader 64
+
+LLM probabilities, each replicate
+                                        llm-r1      llm-r2      llm-r3      mean        sd
+  evader exploitability (share)            38%         43%         35%       39%        4%
+  pursuer capture vs minimax               96%         96%         96%       96%        1%
+  evader steps vs minimax                 10.7        10.2        10.3      10.4       0.3
+  pursuer one-step loss                 0.0145      0.0140      0.0140    0.0141    0.0003
+  evader one-step loss                  0.0109      0.0107      0.0115    0.0111    0.0004
+  pursuer top prob, pure states          0.864       0.879       0.878     0.874     0.008
+  pursuer top prob, mixed states         0.809       0.789       0.770     0.789     0.020
+  evader top prob, pure states           0.811       0.790       0.797     0.799     0.011
+  evader top prob, mixed states          0.747       0.805       0.781     0.778     0.029
+
+LLM top move only, each replicate
+                                  llm-r1-argmaxllm-r2-argmaxllm-r3-argmax      mean        sd
+  evader exploitability (share)            43%         43%         43%       43%        0%
+  pursuer capture vs minimax               98%         98%         98%       98%        0%
+  evader steps vs minimax                 11.1        10.7        10.6      10.8       0.3
+  pursuer one-step loss                 0.0121      0.0132      0.0134    0.0129    0.0007
+  evader one-step loss                  0.0097      0.0093      0.0111    0.0100    0.0009
+  pursuer top prob, pure states          0.983       0.983       0.980     0.982     0.002
+  pursuer top prob, mixed states         0.890       0.882       0.902     0.891     0.010
+  evader top prob, pure states           0.964       0.969       0.974     0.969     0.005
+  evader top prob, mixed states          0.867       0.893       0.908     0.889     0.020
+
+Re-asking every turn (combined replicates)
+                                       llm-avg    llm-vote     minimax
+  evader exploitability (share)            30%         40%          0%
+  pursuer capture vs minimax               96%         98%         98%
+  evader steps vs minimax                 10.4        10.7        11.7
+  pursuer one-step loss                 0.0127      0.0106      0.0000
+  evader one-step loss                  0.0103      0.0090      0.0000
+  pursuer top prob, pure states          0.851       0.945       0.998
+  pursuer top prob, mixed states         0.738       0.810       0.669
+  evader top prob, pure states           0.740       0.854       1.000
+  evader top prob, mixed states          0.731       0.816       0.640
+
+Agreement between replicates (same top move in all; mean pairwise total-variation distance)
+  pursuer  all    n=420  same top move 82%   TV distance 0.183
+  pursuer  pure   n=352  same top move 86%   TV distance 0.168
+  pursuer  mixed  n=68   same top move 60%   TV distance 0.256
+  evader   all    n=420  same top move 62%   TV distance 0.252
+  evader   pure   n=356  same top move 63%   TV distance 0.258
+  evader   mixed  n=64   same top move 55%   TV distance 0.217
+
+Calls
+  r1: n=840  gpt-5.4-mini-2026-03-17  median 5.55 s  tokens in/out 338,608 / 690,446  sums off by >0.01: 0
+  r2: n=840  gpt-5.4-mini-2026-03-17  median 5.30 s  tokens in/out 338,608 / 678,830  sums off by >0.01: 0
+  r3: n=840  gpt-5.4-mini-2026-03-17  median 5.01 s  tokens in/out 338,608 / 671,780  sums off by >0.01: 1
+
+saved results/replicates_5x5_pillars.json

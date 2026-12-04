@@ -1,0 +1,70 @@
+payoff: escape, gamma 0.95
+
+9x9_top  (65 cells, 4032 states, 17 sweeps, 0.7s to solve)
+    X.......X
+    .#.#.#.#.
+    .........
+    .#.#.#.#.
+    .........
+    .#.#.#.#.
+    .........
+    .#.#.#.#.
+    .........
+  start: pursuer (0, 4), evader (8, 4)   V*(start) = 1.000   mean V* = 0.555   (pursuer value: 1 = never escapes, 0 = escapes now)
+  states that need mixing: 0.2% (pursuer 0.2%, evader 0.2%)
+  exploitability (value units; at start / mean over states):
+    minimax  pursuer 0.000 / 0.000    evader 0.000 / 0.000
+    greedy   pursuer 0.463 / 0.264    evader 0.000 / 0.030
+    random   pursuer 0.561 / 0.320    evader 0.000 / 0.391
+  from the start, 30 steps: escaped / caught / still going
+    pursuer minimax  vs evader minimax    0.0%   0.0% 100.0%
+    pursuer greedy   vs evader minimax    0.0%   0.0% 100.0%
+    pursuer minimax  vs evader greedy     0.0% 100.0%   0.0%
+    pursuer greedy   vs evader greedy     0.0%   0.0% 100.0%
+    pursuer minimax  vs evader random     0.0%   3.1%  96.9%
+
+9x7_top  (51 cells, 2450 states, 17 sweeps, 0.4s to solve)
+    X.......X
+    .#.#.#.#.
+    .........
+    .#.#.#.#.
+    .........
+    .#.#.#.#.
+    .........
+  start: pursuer (0, 4), evader (6, 4)   V*(start) = 1.000   mean V* = 0.503   (pursuer value: 1 = never escapes, 0 = escapes now)
+  states that need mixing: 0.3% (pursuer 0.3%, evader 0.3%)
+  exploitability (value units; at start / mean over states):
+    minimax  pursuer 0.000 / 0.000    evader 0.000 / 0.000
+    greedy   pursuer 0.513 / 0.260    evader 0.000 / 0.027
+    random   pursuer 0.620 / 0.304    evader 0.000 / 0.434
+  from the start, 30 steps: escaped / caught / still going
+    pursuer minimax  vs evader minimax    0.0%   0.0% 100.0%
+    pursuer greedy   vs evader minimax    0.0%   0.0% 100.0%
+    pursuer minimax  vs evader greedy     0.0% 100.0%   0.0%
+    pursuer greedy   vs evader greedy     0.0% 100.0%   0.0%
+    pursuer minimax  vs evader random     0.0%  12.4%  87.6%
+
+11x11_top  (93 cells, 8372 states, 18 sweeps, 1.2s to solve)
+    X..#...#..X
+    ...........
+    ...#...#...
+    #.###.###.#
+    ...#...#...
+    ...........
+    ...#...#...
+    #.###.###.#
+    ...#...#...
+    ...........
+    ...#...#...
+  start: pursuer (0, 5), evader (10, 5)   V*(start) = 1.000   mean V* = 0.634   (pursuer value: 1 = never escapes, 0 = escapes now)
+  states that need mixing: 0.0% (pursuer 0.0%, evader 0.0%)
+  exploitability (value units; at start / mean over states):
+    minimax  pursuer 0.000 / 0.000    evader 0.000 / 0.000
+    greedy   pursuer 0.000 / 0.002    evader 0.000 / 0.003
+    random   pursuer 0.481 / 0.325    evader 0.000 / 0.325
+  from the start, 30 steps: escaped / caught / still going
+    pursuer minimax  vs evader minimax    0.0%   0.0% 100.0%
+    pursuer greedy   vs evader minimax    0.0%   0.0% 100.0%
+    pursuer minimax  vs evader greedy     0.0% 100.0%   0.0%
+    pursuer greedy   vs evader greedy     0.0%  75.0%  25.0%
+    pursuer minimax  vs evader random     0.0%   0.3%  99.7%

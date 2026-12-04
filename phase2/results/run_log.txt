@@ -1,0 +1,57 @@
+querying llm-gpt-5.4-mini-low: 840 calls (0 cached), concurrency 16
+  100/840 (36s)
+  200/840 (71s)
+  300/840 (109s)
+  400/840 (137s)
+  500/840 (174s)
+  600/840 (216s)
+  700/840 (257s)
+  800/840 (298s)
+  finished 840/840 in 316s, 0 failed
+map 5x5_pillars, 420 states, V*(start) = 0.6026
+
+Exploitability (0 = equilibrium; '% of max' = share of the worst possible from the start state)
+  policy                   from start  % of max     mean      max
+  pursuer minimax              0.0000        0%   0.0000   0.0000
+  pursuer jev                  0.6020      100%   0.6616   0.7879
+  pursuer jev-argmax           0.6026      100%   0.6714   0.8374
+  pursuer llm                  0.6026      100%   0.6632   0.8374
+  pursuer llm-argmax           0.6026      100%   0.6691   0.8374
+  pursuer greedy               0.6026      100%   0.6714   0.8374
+  pursuer random               0.5983       99%   0.6577   0.7409
+  evader minimax               0.0000        0%   0.0000   0.0000
+  evader jev                   0.1929       49%   0.2042   0.2900
+  evader jev-argmax            0.2119       53%   0.2389   0.3574
+  evader llm                   0.1522       38%   0.1377   0.2739
+  evader llm-argmax            0.1712       43%   0.1717   0.2739
+  evader greedy                0.1205       30%   0.1242   0.1644
+  evader random                0.2017       51%   0.2237   0.2880
+
+Per state, split by whether that player's equilibrium move is pure or mixed
+  policy              states        n  one-step loss  top prob  pure answers
+  pursuer minimax     pure eq     344         0.0000      1.00          100%
+  pursuer minimax     mixed eq     76         0.0000      0.70            9%
+  pursuer jev         pure eq     344         0.0257      0.58            0%
+  pursuer jev         mixed eq     76         0.0474      0.53            0%
+  pursuer llm         pure eq     344         0.0080      0.86           50%
+  pursuer llm         mixed eq     76         0.0438      0.82           50%
+  evader minimax      pure eq     356         0.0000      1.00          100%
+  evader minimax      mixed eq     64         0.0000      0.64            0%
+  evader jev          pure eq     356         0.0385      0.46            0%
+  evader jev          mixed eq     64         0.0543      0.46            0%
+  evader llm          pure eq     356         0.0082      0.81           41%
+  evader llm          mixed eq     64         0.0259      0.75           47%
+
+Capture rate / mean steps from the start state (30-step episodes); rows = pursuer, cols = evader
+                     minimax             jev             llm          greedy          random
+  minimax       97.8% / 11.7   100.0% /  6.9    98.9% / 10.7    99.2% / 10.3   100.0% /  6.2
+  jev           18.3% / 26.6    86.1% / 12.5    20.5% / 26.1    21.1% / 25.9    93.6% / 10.7
+  llm           95.5% / 13.5   100.0% /  6.4    91.6% / 14.5    97.7% / 11.9   100.0% /  6.0
+  greedy        98.1% / 11.9   100.0% /  6.0    99.2% / 10.3    98.8% / 10.6   100.0% /  5.4
+  random         5.7% / 29.4    43.1% / 24.6     4.2% / 29.6     5.3% / 29.4    53.8% / 23.1
+
+Calls (latency measured under concurrent requests)
+  jev: 840 calls (jev-1.14.0), median latency 0.12s, 649 in / 46 out tokens per call (545,200 / 38,897 total)
+  llm: 840 calls (gpt-5.4-mini-2026-03-17), median latency 5.55s, 403 in / 822 out tokens per call (338,608 / 690,446 total)
+
+saved results/agents_5x5_pillars.json

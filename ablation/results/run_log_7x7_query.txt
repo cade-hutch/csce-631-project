@@ -1,0 +1,59 @@
+querying llm-gpt-5.4-mini-low: 2149 calls (371 cached), concurrency 24
+  100/2149 (35s)
+  200/2149 (64s)
+  300/2149 (92s)
+  400/2149 (125s)
+  500/2149 (161s)
+  600/2149 (193s)
+  700/2149 (221s)
+  800/2149 (250s)
+  900/2149 (280s)
+  1000/2149 (307s)
+  1100/2149 (338s)
+  1200/2149 (368s)
+  1300/2149 (396s)
+  1400/2149 (424s)
+  1500/2149 (455s)
+  1600/2149 (485s)
+  1700/2149 (513s)
+  1800/2149 (540s)
+  1900/2149 (566s)
+  2000/2149 (593s)
+  2100/2149 (621s)
+  finished 2149/2149 in 637s, 0 failed
+7x7_ring llm-v1: 2520 answers, 0 missing
+7x7_ring llm-v2: 2520 answers, 0 missing
+
+== 7x7_ring: 1260 states, V*(start) = 0.305, requiring mixing: pursuer 144, evader 136
+                                               llm-v1     llm-v2    minimax     greedy
+  evader exploitability (share)                   33%        32%         0%        33%
+  pursuer capture vs minimax                      37%        73%        76%        75%
+  evader steps vs minimax                        17.6       17.8       23.7       18.2
+  pursuer one-step loss, pure states           0.0084     0.0042     0.0000     0.0010
+  pursuer one-step loss, mixed states          0.0374     0.0286     0.0000     0.0414
+  pursuer top prob, pure states                 0.864      0.977      1.000      0.900
+  pursuer top prob, mixed states                0.784      0.869      0.675      0.810
+  pursuer gap / minimax gap                       25%        33%       100%        28%
+  pursuer single-move answers, pure               45%        94%       100%        81%
+  pursuer single-move answers, mixed              31%        74%         0%        64%
+  evader one-step loss, pure states            0.0196     0.0149     0.0000     0.0100
+  evader one-step loss, mixed states           0.0510     0.0546     0.0000     0.0316
+  evader top prob, pure states                  0.803      0.932      1.000      0.747
+  evader top prob, mixed states                 0.764      0.825      0.736      0.657
+  evader gap / minimax gap                        15%        41%       100%        34%
+  evader single-move answers, pure                27%        84%       100%        58%
+  evader single-move answers, mixed               29%        65%         0%        38%
+  (top move only) evader exploitability           36%        34%                      
+  (top move only) pursuer capture                 75%        75%                      
+
+  Paired change per state (after - before), mean [95% bootstrap CI over states]
+  llm-v1 -> llm-v2 (prompt change)       pursuer  top prob pure +0.113 [+0.103, +0.123]  mixed +0.085 [+0.044, +0.126]  gap +0.028 [-0.015, +0.070]
+                                                  one-step loss pure -0.0042 [-0.0055, -0.0030]  mixed -0.0089 [-0.0167, -0.0018]
+  llm-v1 -> llm-v2 (prompt change)       evader   top prob pure +0.128 [+0.117, +0.140]  mixed +0.061 [+0.021, +0.099]  gap +0.068 [+0.027, +0.108]
+                                                  one-step loss pure -0.0048 [-0.0072, -0.0023]  mixed +0.0036 [-0.0048, +0.0120]
+
+  Calls:
+    llm-v1       n=2520  gpt-5.4-mini-2026-03-17  median 5.74 s  tokens in/out 1,044,004 / 2,385,932
+    llm-v2       n=2520  gpt-5.4-mini-2026-03-17  median 7.15 s  tokens in/out 1,207,804 / 3,453,466
+
+saved results/ablation_v2.json

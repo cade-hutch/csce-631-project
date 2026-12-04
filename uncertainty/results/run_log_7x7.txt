@@ -1,0 +1,81 @@
+replicate 1: 2520 answers, 0 missing (llm-gpt-5.4-mini-low_7x7_ring_v1.jsonl)
+querying llm-gpt-5.4-mini-low-r2: 2520 calls (0 cached), concurrency 24
+  100/2520 (23s)
+  200/2520 (45s)
+  300/2520 (69s)
+  400/2520 (92s)
+  500/2520 (122s)
+  600/2520 (148s)
+  700/2520 (175s)
+  800/2520 (202s)
+  900/2520 (227s)
+  1000/2520 (255s)
+  1100/2520 (278s)
+  1200/2520 (302s)
+  1300/2520 (326s)
+  1400/2520 (348s)
+  1500/2520 (372s)
+  1600/2520 (402s)
+  1700/2520 (429s)
+  1800/2520 (454s)
+  1900/2520 (472s)
+  2000/2520 (490s)
+  2100/2520 (511s)
+  2200/2520 (531s)
+  2300/2520 (553s)
+  2400/2520 (573s)
+  2500/2520 (592s)
+  finished 2520/2520 in 596s, 0 failed
+replicate 2: 2520 answers, 0 missing (llm-gpt-5.4-mini-low-r2_7x7_ring_v1.jsonl)
+
+== 7x7_ring: 1260 states, V*(start) = 0.305, states requiring mixing: pursuer 144, evader 136
+
+llm probabilities, each replicate
+                                        llm-r1      llm-r2      mean        sd
+  evader exploitability (share)            33%         38%       36%        3%
+  pursuer capture vs minimax               37%         27%       32%        7%
+  evader steps vs minimax                 17.6        16.8      17.2       0.6
+  pursuer one-step loss                 0.0117      0.0123    0.0120    0.0004
+  evader one-step loss                  0.0230      0.0243    0.0237    0.0009
+  pursuer top prob, pure states          0.864       0.861     0.862     0.002
+  pursuer top prob, mixed states         0.784       0.787     0.786     0.002
+  evader top prob, pure states           0.803       0.797     0.800     0.004
+  evader top prob, mixed states          0.764       0.749     0.757     0.010
+
+llm top move only, each replicate
+                                  llm-r1-argmaxllm-r2-argmax      mean        sd
+  evader exploitability (share)            36%         40%       38%        3%
+  pursuer capture vs minimax               75%         38%       57%       26%
+  evader steps vs minimax                 20.5        16.9      18.7       2.5
+  pursuer one-step loss                 0.0073      0.0083    0.0078    0.0007
+  evader one-step loss                  0.0153      0.0175    0.0164    0.0015
+  pursuer top prob, pure states          0.994       0.992     0.993     0.001
+  pursuer top prob, mixed states         0.956       0.969     0.962     0.009
+  evader top prob, pure states           0.991       0.987     0.989     0.003
+  evader top prob, mixed states          0.914       0.917     0.915     0.002
+
+Re-asking every turn (combined replicates)
+                                       llm-avg    llm-vote     minimax
+  evader exploitability (share)            34%         35%          0%
+  pursuer capture vs minimax               33%         54%         76%
+  evader steps vs minimax                 17.4        19.7        23.7
+  pursuer one-step loss                 0.0116      0.0070      0.0000
+  evader one-step loss                  0.0234      0.0159      0.0000
+  pursuer top prob, pure states          0.826       0.926       1.000
+  pursuer top prob, mixed states         0.732       0.843       0.675
+  evader top prob, pure states           0.751       0.883       1.000
+  evader top prob, mixed states          0.724       0.842       0.736
+
+Agreement between replicates (same top move in all; mean pairwise total-variation distance)
+  pursuer  all    n=1260 same top move 84%   TV distance 0.229
+  pursuer  pure   n=1116 same top move 86%   TV distance 0.220
+  pursuer  mixed  n=144  same top move 69%   TV distance 0.299
+  evader   all    n=1260 same top move 76%   TV distance 0.254
+  evader   pure   n=1124 same top move 77%   TV distance 0.258
+  evader   mixed  n=136  same top move 71%   TV distance 0.223
+
+Calls
+  r1: n=2520  gpt-5.4-mini-2026-03-17  median 5.74 s  tokens in/out 1,044,004 / 2,385,932  sums off by >0.01: 1
+  r2: n=2520  gpt-5.4-mini-2026-03-17  median 5.29 s  tokens in/out 1,044,004 / 2,267,866  sums off by >0.01: 0  answers identical to r1: 470/2520
+
+saved results/replicates_7x7_ring.json

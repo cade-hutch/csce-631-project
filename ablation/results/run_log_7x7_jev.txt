@@ -1,0 +1,36 @@
+7x7_ring jev-v1: 2520 answers, 0 missing
+7x7_ring jev-v2: 2520 answers, 0 missing
+
+== 7x7_ring: 1260 states, V*(start) = 0.305, requiring mixing: pursuer 144, evader 136
+                                               jev-v1     jev-v2    minimax     greedy
+  evader exploitability (share)                   55%        57%         0%        33%
+  pursuer capture vs minimax                       0%         0%        76%        75%
+  evader steps vs minimax                         9.5        9.2       23.7       18.2
+  pursuer one-step loss, pure states           0.0402     0.0435     0.0000     0.0010
+  pursuer one-step loss, mixed states          0.0504     0.0511     0.0000     0.0414
+  pursuer top prob, pure states                 0.538      0.489      1.000      0.900
+  pursuer top prob, mixed states                0.504      0.452      0.675      0.810
+  pursuer gap / minimax gap                       10%        11%       100%        28%
+  pursuer single-move answers, pure                0%         0%       100%        81%
+  pursuer single-move answers, mixed               0%         0%         0%        64%
+  evader one-step loss, pure states            0.0632     0.0647     0.0000     0.0100
+  evader one-step loss, mixed states           0.0547     0.0540     0.0000     0.0316
+  evader top prob, pure states                  0.458      0.451      1.000      0.747
+  evader top prob, mixed states                 0.464      0.462      0.736      0.657
+  evader gap / minimax gap                        -3%        -4%       100%        34%
+  evader single-move answers, pure                 0%         0%       100%        58%
+  evader single-move answers, mixed                0%         0%         0%        38%
+  (top move only) evader exploitability           57%        57%                      
+  (top move only) pursuer capture                  0%         0%                      
+
+  Paired change per state (after - before), mean [95% bootstrap CI over states]
+  jev-v1 -> jev-v2 (prompt change)       pursuer  top prob pure -0.049 [-0.053, -0.046]  mixed -0.051 [-0.060, -0.042]  gap +0.002 [-0.007, +0.012]
+                                                  one-step loss pure +0.0032 [+0.0028, +0.0037]  mixed +0.0006 [-0.0008, +0.0021]
+  jev-v1 -> jev-v2 (prompt change)       evader   top prob pure -0.007 [-0.010, -0.004]  mixed -0.002 [-0.010, +0.005]  gap -0.004 [-0.012, +0.003]
+                                                  one-step loss pure +0.0015 [+0.0011, +0.0020]  mixed -0.0007 [-0.0023, +0.0008]
+
+  Calls:
+    jev-v1       n=2520  jev-1.14.0  median 0.12 s  tokens in/out 1,672,524 / 113,584
+    jev-v2       n=2520  jev-1.14.0  median 0.11 s  tokens in/out 1,838,844 / 113,572
+
+saved results/ablation_v2.json

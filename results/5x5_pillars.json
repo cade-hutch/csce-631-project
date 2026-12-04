@@ -1,0 +1,99 @@
+{
+  "map": "5x5_pillars",
+  "grid": [
+    ".....",
+    ".#.#.",
+    ".....",
+    ".#.#.",
+    "....."
+  ],
+  "gamma": 0.95,
+  "horizon": 30,
+  "start": [
+    [
+      0,
+      0
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "pursuer_moves": "8",
+  "mixed_state_fraction": 0.1619047619047619,
+  "num_states": 420,
+  "sweeps": 41,
+  "solve_seconds": 1.8884570598602295,
+  "value_start": 0.6026045485290167,
+  "value_mean": 0.6714054632132045,
+  "exploitability": {
+    "pursuer/minimax": {
+      "start": 0.0,
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "pursuer/greedy": {
+      "start": 0.602605,
+      "mean": 0.6714053523809524,
+      "max": 0.837431
+    },
+    "pursuer/random": {
+      "start": 0.598289,
+      "mean": 0.6577261071428571,
+      "max": 0.740893
+    },
+    "evader/minimax": {
+      "start": 0.0,
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "evader/greedy": {
+      "start": 0.1205,
+      "mean": 0.12421648809523808,
+      "max": 0.164379
+    },
+    "evader/random": {
+      "start": 0.201749,
+      "mean": 0.2236825666666667,
+      "max": 0.287987
+    }
+  },
+  "matchups": {
+    "minimax_vs_minimax": {
+      "capture_rate": 0.978479836958681,
+      "mean_steps": 11.66688004197951
+    },
+    "minimax_vs_greedy": {
+      "capture_rate": 0.9924522356499134,
+      "mean_steps": 10.301651015601333
+    },
+    "minimax_vs_random": {
+      "capture_rate": 0.9999991332457131,
+      "mean_steps": 6.198591698267631
+    },
+    "greedy_vs_minimax": {
+      "capture_rate": 0.9812085662742421,
+      "mean_steps": 11.850506670478095
+    },
+    "greedy_vs_greedy": {
+      "capture_rate": 0.9883716724537037,
+      "mean_steps": 10.618477527006172
+    },
+    "greedy_vs_random": {
+      "capture_rate": 0.9999999999726978,
+      "mean_steps": 5.431247720328407
+    },
+    "random_vs_minimax": {
+      "capture_rate": 0.057100548817512975,
+      "mean_steps": 29.35180855387035
+    },
+    "random_vs_greedy": {
+      "capture_rate": 0.05277684380354206,
+      "mean_steps": 29.419958187278233
+    },
+    "random_vs_random": {
+      "capture_rate": 0.5384833380288571,
+      "mean_steps": 23.1471495779564
+    }
+  }
+}

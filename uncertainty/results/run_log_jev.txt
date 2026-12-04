@@ -1,0 +1,64 @@
+replicate 1: 840 answers, 0 missing (jev_5x5_pillars_v1.jsonl)
+querying jev-r2: 840 calls (0 cached), concurrency 8
+  100/840 (2s)
+  200/840 (3s)
+  300/840 (4s)
+  400/840 (6s)
+  500/840 (7s)
+  600/840 (9s)
+  700/840 (10s)
+  800/840 (11s)
+  finished 840/840 in 12s, 0 failed
+replicate 2: 840 answers, 0 missing (jev-r2_5x5_pillars_v1.jsonl)
+
+== 5x5_pillars: 420 states, V*(start) = 0.603, states requiring mixing: pursuer 68, evader 64
+
+jev probabilities, each replicate
+                                        jev-r1      jev-r2      mean        sd
+  evader exploitability (share)            49%         48%       48%        0%
+  pursuer capture vs minimax               18%         17%       18%        1%
+  evader steps vs minimax                  6.9         6.9       6.9       0.0
+  pursuer one-step loss                 0.0297      0.0297    0.0297    0.0000
+  evader one-step loss                  0.0409      0.0405    0.0407    0.0003
+  pursuer top prob, pure states          0.576       0.580     0.578     0.003
+  pursuer top prob, mixed states         0.531       0.534     0.532     0.002
+  evader top prob, pure states           0.458       0.457     0.458     0.000
+  evader top prob, mixed states          0.462       0.462     0.462     0.000
+
+jev top move only, each replicate
+                                  jev-r1-argmaxjev-r2-argmax      mean        sd
+  evader exploitability (share)            53%         53%       53%        0%
+  pursuer capture vs minimax               21%         21%       21%        0%
+  evader steps vs minimax                  8.3         8.3       8.3       0.0
+  pursuer one-step loss                 0.0275      0.0271    0.0273    0.0003
+  evader one-step loss                  0.0435      0.0417    0.0426    0.0013
+  pursuer top prob, pure states          0.997       0.997     0.997     0.000
+  pursuer top prob, mixed states         1.000       0.993     0.996     0.005
+  evader top prob, pure states           0.980       0.988     0.984     0.006
+  evader top prob, mixed states          1.000       1.000     1.000     0.000
+
+Re-asking every turn (combined replicates)
+                                       jev-avg    jev-vote     minimax
+  evader exploitability (share)            48%         53%          0%
+  pursuer capture vs minimax               18%         21%         98%
+  evader steps vs minimax                  6.9         8.3        11.7
+  pursuer one-step loss                 0.0297      0.0271      0.0000
+  evader one-step loss                  0.0407      0.0420      0.0000
+  pursuer top prob, pure states          0.578       0.966       0.998
+  pursuer top prob, mixed states         0.531       0.974       0.669
+  evader top prob, pure states           0.457       0.947       1.000
+  evader top prob, mixed states          0.461       0.977       0.640
+
+Agreement between replicates (same top move in all; mean pairwise total-variation distance)
+  pursuer  all    n=420  same top move 93%   TV distance 0.042
+  pursuer  pure   n=352  same top move 93%   TV distance 0.042
+  pursuer  mixed  n=68   same top move 94%   TV distance 0.041
+  evader   all    n=420  same top move 88%   TV distance 0.034
+  evader   pure   n=356  same top move 87%   TV distance 0.033
+  evader   mixed  n=64   same top move 95%   TV distance 0.037
+
+Calls
+  r1: n=840  jev-1.14.0  median 0.12 s  tokens in/out 545,200 / 38,897  sums off by >0.01: 0
+  r2: n=840  jev-1.14.0  median 0.10 s  tokens in/out 545,200 / 38,897  sums off by >0.01: 0  answers identical to r1: 23/840
+
+saved results/replicates_jev_5x5_pillars.json

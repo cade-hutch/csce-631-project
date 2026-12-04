@@ -1,0 +1,50 @@
+
+== 5x5_pillars   (max over states of exploitability - bound; must be <= 0)
+  pursuer  minimax        max(expl - bound) = +3.7e-10   median expl/bound = 1.00
+  pursuer  jev            max(expl - bound) = -3.1e-02   median expl/bound = 0.92
+  pursuer  llm            max(expl - bound) = -2.1e-02   median expl/bound = 0.67
+  pursuer  jev-argmax     max(expl - bound) = -2.2e-16   median expl/bound = 0.59
+  pursuer  llm-argmax     max(expl - bound) = -8.4e-02   median expl/bound = 0.75
+  pursuer  greedy         max(expl - bound) = -1.2e-01   median expl/bound = 0.74
+  pursuer  random         max(expl - bound) = -1.5e-02   median expl/bound = 0.97
+  evader   minimax        max(expl - bound) = -1.3e-10   median expl/bound = 1.00
+  evader   jev            max(expl - bound) = -1.4e-05   median expl/bound = 0.97
+  evader   llm            max(expl - bound) = +8.3e-17   median expl/bound = 1.00
+  evader   jev-argmax     max(expl - bound) = +1.4e-16   median expl/bound = 0.96
+  evader   llm-argmax     max(expl - bound) = +1.4e-16   median expl/bound = 1.00
+  evader   greedy         max(expl - bound) = -1.0e-12   median expl/bound = 0.97
+  evader   random         max(expl - bound) = -6.4e-13   median expl/bound = 1.00
+
+== 6x6_walls   (max over states of exploitability - bound; must be <= 0)
+  pursuer  minimax        max(expl - bound) = +5.7e-10   median expl/bound = 1.00
+  pursuer  jev            max(expl - bound) = -2.3e-01   median expl/bound = 0.62
+  pursuer  llm            max(expl - bound) = -1.1e-01   median expl/bound = 0.59
+  pursuer  jev-argmax     max(expl - bound) = +4.4e-16   median expl/bound = 0.40
+  pursuer  llm-argmax     max(expl - bound) = -1.4e-01   median expl/bound = 0.58
+  pursuer  greedy         max(expl - bound) = -3.0e-01   median expl/bound = 0.52
+  pursuer  random         max(expl - bound) = -4.2e-03   median expl/bound = 0.98
+  evader   minimax        max(expl - bound) = -8.4e-11   median expl/bound = 1.00
+  evader   jev            max(expl - bound) = -7.1e-05   median expl/bound = 0.97
+  evader   llm            max(expl - bound) = +2.8e-17   median expl/bound = 0.97
+  evader   jev-argmax     max(expl - bound) = +1.7e-16   median expl/bound = 0.95
+  evader   llm-argmax     max(expl - bound) = +1.7e-16   median expl/bound = 0.96
+  evader   greedy         max(expl - bound) = -5.3e-14   median expl/bound = 0.98
+  evader   random         max(expl - bound) = -1.1e-13   median expl/bound = 1.00
+
+== 7x7_ring   (max over states of exploitability - bound; must be <= 0)
+  pursuer  minimax        max(expl - bound) = +5.2e-10   median expl/bound = 1.00
+  pursuer  jev            max(expl - bound) = -2.0e-02   median expl/bound = 0.89
+  pursuer  llm            max(expl - bound) = -5.6e-12   median expl/bound = 0.68
+  pursuer  jev-argmax     max(expl - bound) = +5.6e-17   median expl/bound = 0.24
+  pursuer  llm-argmax     max(expl - bound) = -7.9e-02   median expl/bound = 0.41
+  pursuer  greedy         max(expl - bound) = -1.0e-01   median expl/bound = 0.49
+  pursuer  random         max(expl - bound) = -4.5e-04   median expl/bound = 1.00
+  evader   minimax        max(expl - bound) = -4.0e-13   median expl/bound = 1.00
+  evader   jev            max(expl - bound) = -1.5e-07   median expl/bound = 0.99
+  evader   llm            max(expl - bound) = +3.3e-16   median expl/bound = 0.95
+  evader   jev-argmax     max(expl - bound) = +2.2e-16   median expl/bound = 1.00
+  evader   llm-argmax     max(expl - bound) = +1.9e-16   median expl/bound = 0.93
+  evader   greedy         max(expl - bound) = +1.7e-16   median expl/bound = 0.96
+  evader   random         max(expl - bound) = -1.1e-14   median expl/bound = 1.00
+
+bound holds everywhere: True (worst +5.7e-10)
