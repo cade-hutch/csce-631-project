@@ -7,8 +7,8 @@ model answer the report uses, and the scripts that turn them into the report's t
 (TypeSafe's decision model) and an LLM (`gpt-5.4-mini`) to the minimax equilibrium, measured by exploitability and
 capture time?
 
-**Short answer.** Not close. Neither model randomizes where the equilibrium does. In states that require mixing, the
-LLM's top-move probability drops by at most 0.08 and Jev's by at most 0.05, against 0.26–0.36 for minimax. The LLM
+**Short answer.** Not close. Neither model randomizes where the equilibrium does. With the base prompt, in states that
+require mixing, the LLM's top-move probability drops by at most 0.11 and Jev's by at most 0.05, against 0.26–0.36 for minimax. The LLM
 beats Jev but is no better than a greedy heuristic. Telling the models that their probabilities are played as a
 mixed strategy makes the LLM more decisive, not more random.
 
